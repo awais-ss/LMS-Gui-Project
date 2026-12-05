@@ -37,10 +37,10 @@
             // 
             // header
             // 
-            header.BackColor = Color.Transparent;
+            header.BackColor = SystemColors.ButtonHighlight;
             header.BorderStyle = BorderStyle.FixedSingle;
-            header.Font = new Font("Showcard Gothic", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            header.ForeColor = Color.Maroon;
+            header.Font = new Font("Showcard Gothic", 12F, FontStyle.Bold);
+            header.ForeColor = SystemColors.ActiveCaptionText;
             header.Location = new Point(241, 20);
             header.Name = "header";
             header.Size = new Size(315, 48);
@@ -50,10 +50,11 @@
             // 
             // RoleLbl
             // 
+            RoleLbl.BackColor = SystemColors.ButtonFace;
             RoleLbl.BorderStyle = BorderStyle.FixedSingle;
             RoleLbl.Font = new Font("Showcard Gothic", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            RoleLbl.ForeColor = Color.Maroon;
-            RoleLbl.Location = new Point(253, 85);
+            RoleLbl.ForeColor = SystemColors.ActiveCaptionText;
+            RoleLbl.Location = new Point(253, 86);
             RoleLbl.Name = "RoleLbl";
             RoleLbl.Size = new Size(284, 38);
             RoleLbl.TabIndex = 1;
@@ -62,9 +63,9 @@
             // 
             // adminBtn
             // 
-            adminBtn.BackColor = SystemColors.Menu;
+            adminBtn.BackColor = SystemColors.ButtonFace;
             adminBtn.Font = new Font("Segoe UI Emoji", 9F, FontStyle.Bold);
-            adminBtn.ForeColor = Color.Maroon;
+            adminBtn.ForeColor = SystemColors.ActiveCaptionText;
             adminBtn.Location = new Point(253, 189);
             adminBtn.Name = "adminBtn";
             adminBtn.Size = new Size(284, 49);
@@ -74,22 +75,22 @@
             // 
             // userBtn
             // 
-            userBtn.BackColor = SystemColors.Menu;
+            userBtn.BackColor = SystemColors.ButtonFace;
             userBtn.Font = new Font("Segoe UI Emoji", 9F, FontStyle.Bold);
-            userBtn.ForeColor = Color.Maroon;
+            userBtn.ForeColor = SystemColors.ActiveCaptionText;
             userBtn.Location = new Point(253, 263);
             userBtn.Name = "userBtn";
             userBtn.Size = new Size(284, 49);
             userBtn.TabIndex = 5;
-            userBtn.Text = "User";
+            userBtn.Text = "Student";
             userBtn.UseVisualStyleBackColor = false;
             userBtn.Click += userBtn_Click;
             // 
             // exitBtn
             // 
-            exitBtn.BackColor = SystemColors.Menu;
+            exitBtn.BackColor = Color.Red;
             exitBtn.Font = new Font("Segoe UI Emoji", 12F, FontStyle.Bold);
-            exitBtn.ForeColor = Color.Maroon;
+            exitBtn.ForeColor = SystemColors.ActiveCaptionText;
             exitBtn.Location = new Point(253, 334);
             exitBtn.Name = "exitBtn";
             exitBtn.Size = new Size(284, 49);
@@ -101,12 +102,14 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(800, 450);
             Controls.Add(exitBtn);
             Controls.Add(userBtn);
             Controls.Add(adminBtn);
             Controls.Add(RoleLbl);
             Controls.Add(header);
+            ForeColor = SystemColors.ButtonFace;
             Name = "page";
             Text = "Form1";
             ResumeLayout(false);

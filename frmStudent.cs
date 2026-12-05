@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace LMS_Gui
 {
-    public partial class UserDashboard : Form
+    public partial class frmStudent : Form
     {
-        public UserDashboard()
+        public frmStudent()
         {
             InitializeComponent();
         }
