@@ -1,4 +1,5 @@
-namespace LMS_Gui
+using LMS.UI;
+namespace LMS
 {
     internal static class Program
     {
@@ -10,8 +11,9 @@ namespace LMS_Gui
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new page());
+            //ApplicationConfiguration.Initialize();
+            //Application.Run(new page());
+            new LMS.UI.ConsoleTest().Run();
         }
     }
 }
