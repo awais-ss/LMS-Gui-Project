@@ -1,0 +1,123 @@
+﻿namespace LMS_Gui
+{
+    partial class page
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            header = new Label();
+            RoleLbl = new Label();
+            adminBtn = new Button();
+            userBtn = new Button();
+            exitBtn = new Button();
+            SuspendLayout();
+            // 
+            // header
+            // 
+            header.BackColor = Color.Transparent;
+            header.BorderStyle = BorderStyle.FixedSingle;
+            header.Font = new Font("Showcard Gothic", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            header.ForeColor = Color.Maroon;
+            header.Location = new Point(241, 20);
+            header.Name = "header";
+            header.Size = new Size(315, 48);
+            header.TabIndex = 0;
+            header.Text = "LMS GUI";
+            header.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // RoleLbl
+            // 
+            RoleLbl.BorderStyle = BorderStyle.FixedSingle;
+            RoleLbl.Font = new Font("Showcard Gothic", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            RoleLbl.ForeColor = Color.Maroon;
+            RoleLbl.Location = new Point(253, 85);
+            RoleLbl.Name = "RoleLbl";
+            RoleLbl.Size = new Size(284, 38);
+            RoleLbl.TabIndex = 1;
+            RoleLbl.Text = "Select Your Role";
+            RoleLbl.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // adminBtn
+            // 
+            adminBtn.BackColor = SystemColors.Menu;
+            adminBtn.Font = new Font("Segoe UI Emoji", 9F, FontStyle.Bold);
+            adminBtn.ForeColor = Color.Maroon;
+            adminBtn.Location = new Point(253, 189);
+            adminBtn.Name = "adminBtn";
+            adminBtn.Size = new Size(284, 49);
+            adminBtn.TabIndex = 2;
+            adminBtn.Text = "Admin";
+            adminBtn.UseVisualStyleBackColor = false;
+            // 
+            // userBtn
+            // 
+            userBtn.BackColor = SystemColors.Menu;
+            userBtn.Font = new Font("Segoe UI Emoji", 9F, FontStyle.Bold);
+            userBtn.ForeColor = Color.Maroon;
+            userBtn.Location = new Point(253, 263);
+            userBtn.Name = "userBtn";
+            userBtn.Size = new Size(284, 49);
+            userBtn.TabIndex = 5;
+            userBtn.Text = "User";
+            userBtn.UseVisualStyleBackColor = false;
+            userBtn.Click += userBtn_Click;
+            // 
+            // exitBtn
+            // 
+            exitBtn.BackColor = SystemColors.Menu;
+            exitBtn.Font = new Font("Segoe UI Emoji", 12F, FontStyle.Bold);
+            exitBtn.ForeColor = Color.Maroon;
+            exitBtn.Location = new Point(253, 334);
+            exitBtn.Name = "exitBtn";
+            exitBtn.Size = new Size(284, 49);
+            exitBtn.TabIndex = 6;
+            exitBtn.Text = "Exit";
+            exitBtn.UseVisualStyleBackColor = false;
+            // 
+            // page
+            // 
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(exitBtn);
+            Controls.Add(userBtn);
+            Controls.Add(adminBtn);
+            Controls.Add(RoleLbl);
+            Controls.Add(header);
+            Name = "page";
+            Text = "Form1";
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private Label header;
+        private Label RoleLbl;
+        private Button adminBtn;
+        private Button userBtn;
+        private Button exitBtn;
+    }
+}
