@@ -20,8 +20,10 @@ namespace LMS.BL
                 return false;
             }
 
-            feedback.Add(studentName + ": " + text.Trim());
-            dal.SaveFeedback(feedback);
+            string entry = studentName + ": " + text.Trim();
+            if (!dal.AddFeedback(entry)) return false;
+
+            feedback.Add(entry);
             return true;
         }
 

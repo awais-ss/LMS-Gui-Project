@@ -1,36 +1,46 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
+using Microsoft.Data.SqlClient;
 
 namespace LMS.DAL
 {
     public class FeedbackDAL
     {
-        private readonly string filePath = "feedback.txt";
+        private readonly string connStr = "Server=.;Database=LmsDb;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        public void SaveFeedback(List<string> list)
+        // ---------------------------------------------------------------- CREATE (INSERT)
+        public bool AddFeedback(string text)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(connStr))
             {
-                File.WriteAllLines(filePath, list);
-            }
-            catch (IOException ex)
-            {
-                throw new Exception("FeedBack didn 't saved: " + ex.Message);
+                string query = "INSERT INTO Feedback (Body) VALUES (@Body)";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@Body", text);
+
+                conn.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;
             }
         }
 
+        // ---------------------------------------------------------------- GET ALL (SELECT)
         public List<string> LoadFeedback()
         {
-            try
+            List<string> list = new List<string>();
+            using (SqlConnection conn = new SqlConnection(connStr))
             {
-                if (!File.Exists(filePath)) return new List<string>();
-                return new List<string>(File.ReadAllLines(filePath));
+                string query = "SELECT Body FROM Feedback ORDER BY Id";
+                SqlCommand cmd = new SqlCommand(query, conn);
+
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    list.Add(reader["Body"].ToString());
+                }
+                reader.Close();
             }
-            catch (IOException ex)
-            {
-                throw new Exception("Can't read feedback: " + ex.Message);
-            }
+            return list;
         }
     }
 }

@@ -1,63 +1,154 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
+using Microsoft.Data.SqlClient;
 using LMS.ML;
 
 namespace LMS.DAL
 {
     public class StudentDAL
     {
-        private readonly string filePath = "students.txt";
+        private readonly string connStr = "Server=.;Database=LmsDb;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        public void SaveStudents(List<Student> students)
+        private const string Columns = @"Id, Name, Username, Password, Email, Subject1, Subject2, Subject3,
+                                         Marks1, Marks2, Marks3, Attendance, Gpa";
+
+        // ---------------------------------------------------------------- CREATE (INSERT)
+        public bool AddStudent(Student s)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(connStr))
             {
-                using (StreamWriter sw = new StreamWriter(filePath, false))
-                {
-                    foreach (Student s in students)
-                    {
-                        string studentData = $"{s.Id}|{s.Name}|{s.Username}|{s.Password}|{s.Email}|{s.Subject1}|{s.Subject2}|{s.Subject3}|{s.Marks1}|{s.Marks2}|{s.Marks3}|{s.Attendance}|{s.Gpa}";
+                string query = $@"INSERT INTO Students ({Columns})
+                                  VALUES (@Id, @Name, @Username, @Password, @Email,
+                                          @Subject1, @Subject2, @Subject3,
+                                          @Marks1, @Marks2, @Marks3, @Attendance, @Gpa)";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@Id", s.Id);
+                cmd.Parameters.AddWithValue("@Name", s.Name);
+                cmd.Parameters.AddWithValue("@Username", s.Username);
+                cmd.Parameters.AddWithValue("@Password", s.Password);
+                cmd.Parameters.AddWithValue("@Email", s.Email);
+                cmd.Parameters.AddWithValue("@Subject1", s.Subject1);
+                cmd.Parameters.AddWithValue("@Subject2", s.Subject2);
+                cmd.Parameters.AddWithValue("@Subject3", s.Subject3);
+                cmd.Parameters.AddWithValue("@Marks1", s.Marks1);
+                cmd.Parameters.AddWithValue("@Marks2", s.Marks2);
+                cmd.Parameters.AddWithValue("@Marks3", s.Marks3);
+                cmd.Parameters.AddWithValue("@Attendance", s.Attendance);
+                cmd.Parameters.AddWithValue("@Gpa", s.Gpa);
 
-                        sw.WriteLine(studentData);
-                    }
-                }
-            }
-            catch (IOException ex)
-            {
-                throw new Exception("Unable to save the student file" + ex.Message);
+                conn.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;
             }
         }
 
+        // ---------------------------------------------------------------- UPDATE
+        // marks, subjects and attendance all get updated from here
+        public bool UpdateStudent(Student s)
+        {
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                string query = @"UPDATE Students
+                                 SET Name=@Name, Username=@Username, Password=@Password, Email=@Email,
+                                     Subject1=@Subject1, Subject2=@Subject2, Subject3=@Subject3,
+                                     Marks1=@Marks1, Marks2=@Marks2, Marks3=@Marks3,
+                                     Attendance=@Attendance, Gpa=@Gpa
+                                 WHERE Id=@Id";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@Id", s.Id);
+                cmd.Parameters.AddWithValue("@Name", s.Name);
+                cmd.Parameters.AddWithValue("@Username", s.Username);
+                cmd.Parameters.AddWithValue("@Password", s.Password);
+                cmd.Parameters.AddWithValue("@Email", s.Email);
+                cmd.Parameters.AddWithValue("@Subject1", s.Subject1);
+                cmd.Parameters.AddWithValue("@Subject2", s.Subject2);
+                cmd.Parameters.AddWithValue("@Subject3", s.Subject3);
+                cmd.Parameters.AddWithValue("@Marks1", s.Marks1);
+                cmd.Parameters.AddWithValue("@Marks2", s.Marks2);
+                cmd.Parameters.AddWithValue("@Marks3", s.Marks3);
+                cmd.Parameters.AddWithValue("@Attendance", s.Attendance);
+                cmd.Parameters.AddWithValue("@Gpa", s.Gpa);
+
+                conn.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;          // false = is Id ka student mila hi nahi
+            }
+        }
+
+        // ---------------------------------------------------------------- DELETE
+        public bool DeleteStudent(int id)
+        {
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                string query = "DELETE FROM Students WHERE Id = @Id";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@Id", id);
+
+                conn.Open();
+                int rowsAffected = cmd.ExecuteNonQuery();
+                return rowsAffected > 0;
+            }
+        }
+
+        // ---------------------------------------------------------------- GET ALL (SELECT)
         public List<Student> LoadStudents()
         {
-            List<Student> students = new List<Student>();
-            if (!File.Exists(filePath)) return students;
-
-            try
+            List<Student> list = new List<Student>();
+            using (SqlConnection conn = new SqlConnection(connStr))
             {
-                using (StreamReader sr = new StreamReader(filePath))
+                string query = $"SELECT {Columns} FROM Students";
+                SqlCommand cmd = new SqlCommand(query, conn);
+
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())                       // har row ke liye
                 {
-                    string line;
-                    while ((line = sr.ReadLine()) != null)
-                    {
-                        if (line.Trim() == "") continue;
-
-                        string[] p = line.Split('|');
-                        Student s = new Student(
-                            int.Parse(p[0]), p[1], p[2], p[3], p[4],
-                            p[5], p[6], p[7],
-                            int.Parse(p[8]), int.Parse(p[9]), int.Parse(p[10]),
-                            float.Parse(p[11]), float.Parse(p[12]));
-                        students.Add(s);
-                    }
+                    list.Add(ReadStudent(reader));          // row -> object -> list
                 }
+                reader.Close();
             }
-            catch (Exception ex)
+            return list;
+        }
+
+        // ---------------------------------------------------------------- FIND BY ID (SELECT, one row)
+        public Student GetStudentById(int id)
+        {
+            Student student = null;                          // na mile to null
+            using (SqlConnection conn = new SqlConnection(connStr))
             {
-                throw new Exception("Unable to load students: " + ex.Message);
+                string query = $"SELECT {Columns} FROM Students WHERE Id = @Id";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@Id", id);
+
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())                           // ek hi row chahiye: if
+                {
+                    student = ReadStudent(reader);
+                }
+                reader.Close();
             }
-            return students;
+            return student;
+        }
+
+        // ek row ko Student object me badalna (LoadStudents aur GetStudentById dono use karte hain)
+        private Student ReadStudent(SqlDataReader reader)
+        {
+            Student s = new Student();
+            s.Id = Convert.ToInt32(reader["Id"]);
+            s.Name = reader["Name"].ToString();
+            s.Username = reader["Username"].ToString();
+            s.Password = reader["Password"].ToString();
+            s.Email = reader["Email"].ToString();
+            s.Subject1 = reader["Subject1"].ToString();
+            s.Subject2 = reader["Subject2"].ToString();
+            s.Subject3 = reader["Subject3"].ToString();
+            s.Marks1 = Convert.ToInt32(reader["Marks1"]);
+            s.Marks2 = Convert.ToInt32(reader["Marks2"]);
+            s.Marks3 = Convert.ToInt32(reader["Marks3"]);
+            s.Attendance = Convert.ToSingle(reader["Attendance"]);
+            s.Gpa = Convert.ToSingle(reader["Gpa"]);
+            return s;
         }
     }
 }

@@ -72,6 +72,7 @@
             adminBtn.TabIndex = 2;
             adminBtn.Text = "Admin";
             adminBtn.UseVisualStyleBackColor = false;
+            adminBtn.Click += adminBtn_Click;
             // 
             // userBtn
             // 
@@ -97,13 +98,14 @@
             exitBtn.TabIndex = 6;
             exitBtn.Text = "Exit";
             exitBtn.UseVisualStyleBackColor = false;
+            exitBtn.Click += exitBtn_Click;
             // 
             // page
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(815, 450);
             Controls.Add(exitBtn);
             Controls.Add(userBtn);
             Controls.Add(adminBtn);

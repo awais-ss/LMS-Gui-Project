@@ -20,8 +20,10 @@ namespace LMS.BL
                 return false;
             }
 
-            announcements.Add(text.Trim());
-            dal.SaveAnnouncements(announcements);
+            string clean = text.Trim();
+            if (!dal.AddAnnouncement(clean)) return false;
+
+            announcements.Add(clean);
             return true;
         }
 

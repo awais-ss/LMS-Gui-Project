@@ -15,7 +15,6 @@ namespace LMS.BL
         {
             students = dal.LoadStudents();
         }
-
         public bool RegisterStudent(Student s, out string error)
         {
             error = Validate(s);
@@ -25,7 +24,7 @@ namespace LMS.BL
             {
                 if (x.Id == s.Id)
                 {
-                    error = "Id Already exists";
+                    error = "This ID already exists.";
                     return false;
                 }
                 if (x.Username.ToLower() == s.Username.ToLower())
@@ -39,35 +38,37 @@ namespace LMS.BL
             s.Username = s.Username.Trim();
             s.Gpa = CalculateGpaFromMarks(s.Marks1, s.Marks2, s.Marks3);
 
+            if (!dal.AddStudent(s))
+            {
+                error = "Student could not be saved.";
+                return false;
+            }
+
             students.Add(s);
-            dal.SaveStudents(students);
             return true;
         }
 
         private string Validate(Student s)
         {
-            if (s.Id <= 0) { return "Student ID must be greater than 0."; }
-
-            if (s.Name == null || s.Name.Trim() == "")
-            { return "Please enter the student's name."; }
-
-            if (s.Username == null || s.Username.Trim() == "")
-            { return "Please enter a username."; }
-
-            if (s.Password == null || s.Password.Trim() == "" || s.Password.Length < 4)
-            { return "Password must be at least 4 characters long."; }
-
-            if (!s.Email.Contains("@") || !s.Email.Contains("."))
+            if (s.Id <= 0) return "ID must be greater than 0.";
+            if (s.Name == "" || s.Name == null)
             {
-                return "Please enter a valid email address.";
+                return "Name cannot be empty.";
             }
 
+            if (s.Username == "" || s.Username == null)
+            {
+                return "Username cannot be empty.";
+            }
+
+            if (s.Password == null || s.Password == "" || s.Password.Length < 4)
+            {
+                return "Password must be at least 4 characters.";
+            }
+            if (!s.Email.Contains("@") || !s.Email.Contains(".")) return "Email is not valid.";
             if (!MarksOk(s.Marks1) || !MarksOk(s.Marks2) || !MarksOk(s.Marks3))
-            { return "Marks must be between 0 and 100."; }
-
-            if (s.Attendance < 0 || s.Attendance > 100)
-                return "Attendance must be between 0 and 100.";
-
+                return "Marks must be between 0 and 100.";
+            if (s.Attendance < 0 || s.Attendance > 100) return "Attendance must be between 0 and 100.";
             return "";
         }
 
@@ -78,15 +79,16 @@ namespace LMS.BL
 
         public Student Login(string username, string password)
         {
-            if (username == null || username.Trim() == "" ||
-                password == null || password == "")
+            if (username == null || username.Trim() == "" || password == null || password.Trim() == "")
             {
                 return null;
             }
 
+            username = username.Trim();
+
             foreach (Student s in students)
             {
-                if (s.Username.ToLower() == username.Trim().ToLower()
+                if (s.Username != null && s.Username.ToLower() == username.ToLower()
                     && s.Password == password)
                 {
                     return s;
@@ -95,7 +97,6 @@ namespace LMS.BL
 
             return null;
         }
-
 
         public List<Student> GetAllStudents()
         {
@@ -111,27 +112,14 @@ namespace LMS.BL
             return null;
         }
 
-        public Student SearchByName(string name)
-        {
-            foreach (Student s in students)
-            {
-                if (s.Name.ToLower() == name.Trim().ToLower())
-                {
-                    return s;
-                }
-            }
-
-            return null;
-        }
-
         public bool UpdateMarks(int id, int m1, int m2, int m3, out string error)
         {
             error = "";
             Student s = FindById(id);
-            if (s == null) { error = "Stu isn't found"; return false; }
+            if (s == null) { error = "Student not found."; return false; }
             if (!MarksOk(m1) || !MarksOk(m2) || !MarksOk(m3))
             {
-                error = "This must be 0 => m <= 100";
+                error = "Marks must be between 0 and 100.";
                 return false;
             }
 
@@ -139,7 +127,12 @@ namespace LMS.BL
             s.Marks2 = m2;
             s.Marks3 = m3;
             s.Gpa = CalculateGpaFromMarks(m1, m2, m3);
-            dal.SaveStudents(students);
+
+            if (!dal.UpdateStudent(s))
+            {
+                error = "Update failed.";
+                return false;
+            }
             return true;
         }
 
@@ -148,55 +141,22 @@ namespace LMS.BL
             Student s = FindById(id);
             if (s == null) return false;
 
+            if (!dal.DeleteStudent(id)) return false;
+
             students.Remove(s);
-            dal.SaveStudents(students);
             return true;
         }
 
-        // Original remains unchanged return a new list.
         public List<Student> SortByGpa()
         {
-            List<Student> sortedStudents = new List<Student>(students);
-
-            sortedStudents.Sort((a, b) => b.Gpa.CompareTo(a.Gpa));
-
-            return sortedStudents;
+            return students.OrderByDescending(s => s.Gpa).ToList();
         }
 
         public List<Student> SearchList(string text)
         {
-            List<Student> result = new List<Student>();
-
             text = text.Trim().ToLower();
-
-            foreach (Student s in students)
-            {
-                if (s.Name.ToLower() == text || s.Username.ToLower() == text)
-                {
-                    result.Add(s);
-                }
-            }
-
-            return result;
-        }
-
-        public List<Student> FilterByGpa(float gpa, bool above)
-        {
-            List<Student> result = new List<Student>();
-
-            foreach (Student s in students)
-            {
-                if (above && s.Gpa >= gpa)
-                {
-                    result.Add(s);
-                }
-                else if (!above && s.Gpa <= gpa)
-                {
-                    result.Add(s);
-                }
-            }
-
-            return result;
+            return students.Where(s => s.Name.ToLower().Contains(text)
+                                    || s.Username.ToLower().Contains(text)).ToList();
         }
 
         public int GetTotalStudents()
@@ -206,19 +166,8 @@ namespace LMS.BL
 
         public float GetAverageGpa()
         {
-            if (students.Count == 0)
-            {
-                return 0;
-            }
-
-            float total = 0;
-
-            foreach (Student s in students)
-            {
-                total += s.Gpa;
-            }
-
-            return total / students.Count;
+            if (students.Count == 0) return 0;
+            return students.Average(s => s.Gpa);
         }
 
         public bool UnregisterSubject(int studentId, int subjectNumber)
@@ -231,38 +180,19 @@ namespace LMS.BL
             else if (subjectNumber == 3) s.Subject3 = "-";
             else return false;
 
-            dal.SaveStudents(students);
-            return true;
+            return dal.UpdateStudent(s);
         }
 
         public float CalculateGpaFromMarks(float m1, float m2, float m3)
         {
             float weighted = (m1 * 0.35f) + (m2 * 0.3f) + (m3 * 0.35f);
 
-            if (weighted > 75)
-            {
-                return 4.0f;
-            }
-            else if (weighted > 60)
-            {
-                return 3.5f;
-            }
-            else if (weighted > 50)
-            {
-                return 3.0f;
-            }
-            else if (weighted > 40)
-            {
-                return 2.5f;
-            }
-            else if (weighted > 30)
-            {
-                return 2.0f;
-            }
-            else
-            {
-                return 0.0f;
-            }
+            if (weighted > 75) return 4.0f;
+            else if (weighted > 60) return 3.5f;
+            else if (weighted > 50) return 3.0f;
+            else if (weighted > 40) return 2.5f;
+            else if (weighted > 30) return 2.0f;
+            else return 0.0f;
         }
     }
 }
