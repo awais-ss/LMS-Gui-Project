@@ -30,12 +30,6 @@
         {
             profdashlbl = new Label();
             psdataGridView = new DataGridView();
-            psname = new DataGridViewTextBoxColumn();
-            psgpa = new DataGridViewTextBoxColumn();
-            pssub1 = new DataGridViewTextBoxColumn();
-            pssub2 = new DataGridViewTextBoxColumn();
-            pssub3 = new DataGridViewTextBoxColumn();
-            psatt = new DataGridViewTextBoxColumn();
             groupBox = new GroupBox();
             albl1 = new Label();
             albl2 = new Label();
@@ -59,6 +53,7 @@
             annbutton1 = new Button();
             anntextbox1 = new TextBox();
             annlbl1 = new Label();
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             ((System.ComponentModel.ISupportInitialize)psdataGridView).BeginInit();
             groupBox.SuspendLayout();
             fbgroupbox1.SuspendLayout();
@@ -80,8 +75,7 @@
             psdataGridView.AllowUserToDeleteRows = false;
             psdataGridView.ColumnHeadersHeight = 34;
             psdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            psdataGridView.Columns.AddRange(new DataGridViewColumn[] { psname, psgpa, pssub1, pssub2, pssub3, psatt });
-            psdataGridView.Location = new Point(12, 50);
+            psdataGridView.Location = new Point(21, 50);
             psdataGridView.Name = "psdataGridView";
             psdataGridView.RowHeadersVisible = false;
             psdataGridView.RowHeadersWidth = 62;
@@ -89,58 +83,6 @@
             psdataGridView.Size = new Size(444, 220);
             psdataGridView.TabIndex = 1;
             psdataGridView.CellContentClick += psdataGridView_CellContentClick;
-            // 
-            // psname
-            // 
-            psname.FillWeight = 75.7978745F;
-            psname.HeaderText = "Name";
-            psname.MinimumWidth = 8;
-            psname.Name = "psname";
-            psname.ReadOnly = true;
-            psname.Width = 80;
-            // 
-            // psgpa
-            // 
-            psgpa.FillWeight = 68.54981F;
-            psgpa.HeaderText = "GPA";
-            psgpa.MinimumWidth = 8;
-            psgpa.Name = "psgpa";
-            psgpa.ReadOnly = true;
-            psgpa.Width = 45;
-            // 
-            // pssub1
-            // 
-            pssub1.FillWeight = 109.4268F;
-            pssub1.HeaderText = "Subject 1";
-            pssub1.MinimumWidth = 8;
-            pssub1.Name = "pssub1";
-            pssub1.ReadOnly = true;
-            pssub1.Width = 75;
-            // 
-            // pssub2
-            // 
-            pssub2.FillWeight = 109.874779F;
-            pssub2.HeaderText = "Subject 2";
-            pssub2.MinimumWidth = 8;
-            pssub2.Name = "pssub2";
-            pssub2.ReadOnly = true;
-            pssub2.Width = 70;
-            // 
-            // pssub3
-            // 
-            pssub3.FillWeight = 110.250648F;
-            pssub3.HeaderText = "Subject 3";
-            pssub3.MinimumWidth = 8;
-            pssub3.Name = "pssub3";
-            pssub3.Width = 70;
-            // 
-            // psatt
-            // 
-            psatt.FillWeight = 126.100105F;
-            psatt.HeaderText = "Attendence";
-            psatt.MinimumWidth = 8;
-            psatt.Name = "psatt";
-            psatt.Width = 150;
             // 
             // groupBox
             // 
@@ -330,6 +272,7 @@
             Feedbacks.Name = "Feedbacks";
             Feedbacks.Size = new Size(432, 154);
             Feedbacks.TabIndex = 1;
+            Feedbacks.SelectedIndexChanged += Feedbacks_SelectedIndexChanged;
             // 
             // groupBox2
             // 
@@ -351,6 +294,7 @@
             annbutton1.TabIndex = 2;
             annbutton1.Text = "Post";
             annbutton1.UseVisualStyleBackColor = true;
+            annbutton1.Click += annbutton1_Click;
             // 
             // anntextbox1
             // 
@@ -359,6 +303,7 @@
             anntextbox1.PlaceholderText = "Write Announcemet";
             anntextbox1.Size = new Size(433, 31);
             anntextbox1.TabIndex = 1;
+            anntextbox1.TextChanged += anntextbox1_TextChanged;
             // 
             // annlbl1
             // 
@@ -395,12 +340,6 @@
 
         private Label profdashlbl;
         private DataGridView psdataGridView;
-        private DataGridViewTextBoxColumn psname;
-        private DataGridViewTextBoxColumn psgpa;
-        private DataGridViewTextBoxColumn pssub1;
-        private DataGridViewTextBoxColumn pssub2;
-        private DataGridViewTextBoxColumn pssub3;
-        private DataGridViewTextBoxColumn psatt;
         private GroupBox groupBox;
         private Label searchbyidlbl;
         private Label lbl2;
@@ -424,5 +363,6 @@
         private Button annbutton1;
         private TextBox anntextbox1;
         private Label annlbl1;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
     }
 }

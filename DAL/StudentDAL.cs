@@ -7,8 +7,7 @@ namespace LMS.DAL
 {
     public class StudentDAL
     {
-        private readonly string connStr = "Server=.;Database=LmsDb;Trusted_Connection=True;TrustServerCertificate=True;";
-
+        private readonly string connStr = "Server=.\\SQLEXPRESS;Database=LmsDb;Trusted_Connection=True;TrustServerCertificate=True;";
         private const string Columns = @"Id, Name, Username, Password, Email, Subject1, Subject2, Subject3,
                                          Marks1, Marks2, Marks3, Attendance, Gpa";
 

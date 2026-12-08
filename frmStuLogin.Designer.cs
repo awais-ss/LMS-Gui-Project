@@ -55,6 +55,7 @@
             lgnBtn.TabIndex = 6;
             lgnBtn.Text = "Login";
             lgnBtn.UseVisualStyleBackColor = true;
+            lgnBtn.Click += lgnBtn_Click;
             // 
             // stupass
             // 
@@ -64,6 +65,7 @@
             stupass.PlaceholderText = "Enter Password";
             stupass.Size = new Size(302, 31);
             stupass.TabIndex = 5;
+            stupass.TextChanged += stupass_TextChanged;
             // 
             // stuusername
             // 
@@ -73,6 +75,7 @@
             stuusername.PlaceholderText = "Enter Username ";
             stuusername.Size = new Size(302, 31);
             stuusername.TabIndex = 4;
+            stuusername.TextChanged += stuusername_TextChanged;
             // 
             // frmStuLogin
             // 

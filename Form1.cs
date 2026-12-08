@@ -16,7 +16,7 @@ namespace LMS_Gui
 
         private void userBtn_Click(object sender, EventArgs e)
         {
-            frmStudentdashboard login = new frmStudentdashboard();
+            frmStuLogin login = new frmStuLogin(this);
             login.Show();
             this.Hide();
         }

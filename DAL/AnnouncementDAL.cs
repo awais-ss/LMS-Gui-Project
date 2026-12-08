@@ -6,8 +6,7 @@ namespace LMS.DAL
 {
     public class AnnouncementDAL
     {
-        private readonly string connStr = "Server=.;Database=LmsDb;Trusted_Connection=True;TrustServerCertificate=True;";
-
+        private readonly string connStr = "Server=.\\SQLEXPRESS;Database=LmsDb;Trusted_Connection=True;TrustServerCertificate=True;";
         // ---------------------------------------------------------------- CREATE (INSERT)
         public bool AddAnnouncement(string text)
         {
